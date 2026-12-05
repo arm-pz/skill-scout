@@ -1,0 +1,9 @@
+langchain-core>=1.0
+langchain-aws
+langchain-chroma
+langchain-text-splitters
+chromadb
+langfuse
+boto3
+python-dotenv
+pyyaml

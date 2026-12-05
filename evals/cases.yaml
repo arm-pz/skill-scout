@@ -1,0 +1,13 @@
+cases:
+  - query: "review this PR the same way every time"
+    expected: consistent-code-review
+  - query: "apply the review comments and fix them"
+    expected: address-findings
+  - query: "make the agent write a spec before it writes code"
+    expected: spec-first
+  - query: "why isn't my resume getting interviews"
+    expected: recruiter-lens
+  - query: "my Claude Code setup has too much config, trim it"
+    expected: harness-audit
+  - query: "get my inbox to zero"
+    expected: inbox-sweep

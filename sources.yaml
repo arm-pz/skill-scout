@@ -1,0 +1,14 @@
+repos:
+  - https://github.com/arm-pz/recruiter-lens
+  - https://github.com/arm-pz/applicant-kit
+  - https://github.com/arm-pz/consistent-code-review
+  - https://github.com/arm-pz/address-findings
+  - https://github.com/arm-pz/spec-first
+  - https://github.com/arm-pz/fable-conductor
+  - https://github.com/arm-pz/harness-audit
+  - https://github.com/arm-pz/inbox-sweep
+
+# Files to index inside each repo. Add workflow files here later,
+# for example "workflows/**/*.md".
+include:
+  - "**/SKILL.md"
