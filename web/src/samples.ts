@@ -7,12 +7,7 @@ import jobSearch from "./samples/job-search.oui?raw";
 import inbox from "./samples/inbox.oui?raw";
 import noMatch from "./samples/no-match.oui?raw";
 
-export const SAMPLE_QUESTIONS = [
-  "Review my PR before merging, then fix what it finds",
-  "Get my resume ready for a backend role",
-  "My inbox has thousands of unread emails",
-  "Book me a flight to Dubai",
-];
+export { SAMPLE_QUESTIONS } from "./sampleQuestions";
 
 const ROUTES: { test: RegExp; text: string }[] = [
   { test: /\bcompare\b/i, text: compareReview },

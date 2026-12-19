@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Renderer, type ActionEvent } from "@openuidev/react-lang";
 import { library } from "./library";
 import { pickSample, SAMPLE_QUESTIONS } from "./samples";
+import { Shell, Skeleton } from "./Shell";
 
 type Mode = "checking" | "live" | "recorded";
 type Engine = "llm" | "search";
 
-const API = "/api";
+const API = "./api";
 
 function isGithub(url: unknown): url is string {
   if (typeof url !== "string") return false;
@@ -26,11 +27,12 @@ async function streamText(text: string, onChunk: (soFar: string) => void, signal
     onChunk(text);
     return;
   }
-  for (let i = 0; i < text.length; i += 14) {
+  for (let i = 0; i < text.length; i += 9) {
     if (signal.aborted) return;
-    onChunk(text.slice(0, i + 14));
-    await new Promise((r) => setTimeout(r, 14));
+    onChunk(text.slice(0, i + 9));
+    await new Promise((r) => setTimeout(r, 12));
   }
+  onChunk(text);
 }
 
 export default function App() {
@@ -40,7 +42,9 @@ export default function App() {
   const [response, setResponse] = useState<string | null>(null);
   const [streaming, setStreaming] = useState(false);
   const [notice, setNotice] = useState<{ kind: "info" | "error"; text: string } | null>(null);
+  const [showSource, setShowSource] = useState(() => window.matchMedia("(min-width: 1100px)").matches);
   const abort = useRef<AbortController | null>(null);
+  const started = useRef(false);
 
   useEffect(() => {
     fetch(`${API}/health`)
@@ -87,7 +91,7 @@ export default function App() {
             setResponse(null);
             setNotice({
               kind: "info",
-              text: "This page is showing recorded answers, so it only knows the sample questions. Run the skill-scout server for live search.",
+              text: "These are recorded answers, so only the sample tasks have one. Run the skill-scout server to search the catalog for anything.",
             });
             return;
           }
@@ -105,10 +109,19 @@ export default function App() {
     [mode, engine],
   );
 
+  // In recorded mode, play the first sample so the page opens on a real answer.
+  useEffect(() => {
+    if (mode === "recorded" && !started.current) {
+      started.current = true;
+      void run(SAMPLE_QUESTIONS[0]);
+    }
+  }, [mode, run]);
+
   const onAction = useCallback(
     (event: ActionEvent) => {
       if (event.type === "continue_conversation") {
         void run(event.humanFriendlyMessage);
+        document.querySelector(".results")?.scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (event.type === "open_url" && isGithub(event.params.url)) {
         window.open(event.params.url, "_blank", "noopener,noreferrer");
       }
@@ -117,122 +130,29 @@ export default function App() {
   );
 
   return (
-    <div className="page">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-name">skill-scout</span>
-          <span className="brand-by">by skillsmith.tech</span>
-        </div>
-        <a className="btn-ghost" href="https://skillsmith.tech" target="_blank" rel="noopener noreferrer">
-          Skill catalog
-        </a>
-      </header>
-
-      <main className="main">
-        <form
-          className="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void run(query);
-          }}
-        >
-          <label htmlFor="q" className="sr-only">
-            Describe the task
-          </label>
-          <svg className="search-icon" viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M13.5 13.5 17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
-          <input
-            id="q"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Describe the task, e.g. review a PR before merging"
-            autoComplete="off"
-          />
-          <button type="submit" className="btn-primary" disabled={streaming}>
-            {streaming ? "Finding..." : "Find skills"}
-          </button>
-        </form>
-
-        <div className="filters" role="group" aria-label="Sample questions">
-          {SAMPLE_QUESTIONS.map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={`filter-chip${query === s ? " active" : ""}`}
-              onClick={() => void run(s)}
-              disabled={streaming}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-
-        {mode === "recorded" && (
-          <div className="notice info">
-            Recorded answers. Each one is OpenUI Lang streamed into the renderer below. Start{" "}
-            <code>python -m skill_scout.cli serve</code> for live search over the catalog.
-          </div>
-        )}
-        {mode === "live" && (
-          <div className="engine" role="group" aria-label="Answer engine">
-            <span className="caption">Answer with</span>
-            <button
-              type="button"
-              className={`filter-chip${engine === "llm" ? " active" : ""}`}
-              onClick={() => setEngine("llm")}
-            >
-              Model
-            </button>
-            <button
-              type="button"
-              className={`filter-chip${engine === "search" ? " active" : ""}`}
-              onClick={() => setEngine("search")}
-            >
-              Search only
-            </button>
-          </div>
-        )}
-
-        {notice && <div className={`notice ${notice.kind}`}>{notice.text}</div>}
-
-        {streaming && !response && <Skeleton />}
-
-        {response && (
-          <Renderer
-            response={response}
-            library={library}
-            isStreaming={streaming}
-            onAction={onAction}
-            onError={(errors) => errors.length && console.warn("OpenUI errors", errors)}
-          />
-        )}
-
-      </main>
-
-      <footer className="footer">
-        Answers render with{" "}
-        <a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener noreferrer">
-          OpenUI
-        </a>
-        . Source:{" "}
-        <a href="https://github.com/arm-pz/skill-scout" target="_blank" rel="noopener noreferrer">
-          arm-pz/skill-scout
-        </a>
-      </footer>
-    </div>
-  );
-}
-
-function Skeleton() {
-  return (
-    <div className="skeleton" aria-label="Loading">
-      <div className="sk line w60" />
-      <div className="card-grid">
-        <div className="sk card" />
-        <div className="sk card" />
-      </div>
-    </div>
+    <Shell
+      query={query}
+      onQuery={setQuery}
+      onAsk={(q) => void run(q)}
+      streaming={streaming}
+      mode={mode}
+      engine={engine}
+      onEngine={setEngine}
+      notice={notice}
+      source={response}
+      showSource={showSource}
+      onToggleSource={() => setShowSource((v) => !v)}
+    >
+      {streaming && !response && <Skeleton />}
+      {response && (
+        <Renderer
+          response={response}
+          library={library}
+          isStreaming={streaming}
+          onAction={onAction}
+          onError={(errors) => errors.length && console.warn("OpenUI errors", errors)}
+        />
+      )}
+    </Shell>
   );
 }

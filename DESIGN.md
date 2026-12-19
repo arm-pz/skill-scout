@@ -5,7 +5,10 @@ description: "The visual language for skill-scout, the search assistant for the 
 
 colors:
   # Surfaces
-  page: "#fafaf9"            # default page background
+  field: "#10261f"           # deep spruce: hero, best match, footer
+  field-ink: "#eef3ef"
+  field-muted: "#a9bab1"
+  page: "#f3f2ee"            # stone page behind the results
   surface: "#ffffff"         # cards, dialogs, the search box
   surface-sunken: "#f5f5f4"  # code blocks, table header, hover fill, skeletons
   hairline: "#e7e5e4"        # 1px borders and dividers
@@ -77,15 +80,16 @@ skill-scout answers one question: which skill should I use for this task? The sc
 
 Three rules carry the whole look:
 
-1. **Ink and hairline do the structure.** Hierarchy comes from type weight, spacing and borders, not from colour.
+1. **Scale and ground do the structure.** Hierarchy comes from type size and from flat colour fields: a deep spruce field for the hero, the best match and the footer, a stone page, white cards. Not from borders or shadows.
 2. **Copper means "this one".** The accent marks the best match, the focused control and the active filter. Nothing else is copper.
 3. **Mono means "you can copy this".** Skill names in technical contexts, repo paths, file names, install commands and token/cost readouts are set in the mono face. Prose never is.
 
-Light mode only for now. Do not add a dark theme until it is asked for.
+Light mode only for now. The deep field is a ground colour inside the light page, not a dark theme.
 
 ## Colours
 
-- **Page** `#fafaf9` is the background of every screen. **Surface** `#ffffff` is for cards, dialogs and the search box, so they lift slightly off the page.
+- **Field** `#10261f` (deep spruce) with **field ink** `#eef3ef` and **field muted** `#a9bab1` is the ground of the hero, the best-match card and the footer. On the field, copper lightens to `#f2a65e` and the fit colours to their light versions.
+- **Page** `#f3f2ee` (stone) is the background of the results. **Surface** `#ffffff` is for cards, dialogs and the search box, so they lift slightly off the page.
 - **Surface sunken** `#f5f5f4` is for code blocks, the table header row, hover fills and loading skeletons.
 - **Hairline** `#e7e5e4` is every 1px border and divider. **Hairline strong** `#d6d3d1` is for input borders and a card's hover border.
 - **Ink** `#1c1917` for headings, body text and the primary button. **Body** `#57534e` for descriptions and secondary text. **Mute** `#6f6863` for captions, metadata and placeholders.
@@ -156,7 +160,7 @@ The core unit. One skill per card.
 - The whole card is not a link. Only the buttons are clickable.
 
 ### Best match (`skill-card-top`)
-The first result only. Same card, plus a 3px copper bar on the left edge inside the radius and a "Best match" badge (copper-soft fill, copper text) before the skill name. Do not invert the card to dark, enlarge it, or add a gradient.
+The first result only, and the one dominant thing on the screen. It spans the full row on the deep field, with the name at display size (28 to 40px), a "Best match" label in light copper above it, and two columns from 900px: what the skill is on the left, fit, why, install command and links on the right. No gradient, no glow.
 
 ### Badges and chips
 - `fit-badge`: pill, label type, 2px 10px padding, fit-soft fill with fit text colour and the fit word. A 6px dot in the fit colour before the word is allowed.
@@ -168,13 +172,13 @@ For "compare these skills" answers.
 - Skills are columns (2 to 4), attributes are rows: What it does, Best for, Inputs, Output, Needs, Install.
 - Container: surface fill, `shadow.card`, radius 6px, overflow hidden, horizontal scroll under 720px with the first column sticky.
 - Header row: surface-sunken fill, skill name in title-sm on the first line and repo path in mono-sm below.
-- Row labels: mono-sm uppercase, mute. Cells: body-sm, ink, 12px 16px padding, hairline row dividers, no vertical dividers.
+- Row labels: sans 14px, weight 500, mute, sentence case. Cells: body-sm, ink, 12px 16px padding, hairline row dividers, no vertical dividers.
 - The recommended column gets a copper-soft header and a "Best match" badge. Fit badges may appear in a "Fit" row.
 - Keep each cell to one or two short lines. Long text belongs on the card, not in the table.
 
 ### Step list (`step-list`)
 For multi-skill workflows ("first plan, then build, then review").
-- Vertical list. Each step: a 24px circle with the step number (surface fill, hairline-strong border, label type, ink), a 1px hairline connector line down to the next circle.
+- A row of white step cards (one column on phones), each opening with its number at 44px: copper for the step to start with, a quiet stone tone for the rest.
 - Step content: title-sm for the step name, then a compact skill reference (skill name in mono-md, ink, plus its fit badge), then one body-sm line on what this step produces.
 - Current or recommended starting step: circle filled ink with on-ink number.
 - Steps may hold a collapsed skill card that expands on click.
@@ -213,7 +217,7 @@ Short and functional: 120ms for hover and focus, 180ms ease-out for expand and c
 - Use the tokens in this file. If something is missing, add a token here first, then use it.
 
 ### Don't
-- Don't use dark backgrounds, hero gradients, glow effects or glassmorphism.
+- Don't use dark backgrounds beyond the deep field, gradients, glow effects or glassmorphism.
 - Don't add a second accent colour or colour-code categories.
 - Don't use pill-shaped buttons, all-caps headings or weights above 600.
 - Don't set prose in mono or put long paragraphs in table cells.
@@ -225,7 +229,10 @@ For a plain CSS or Tailwind setup. When wiring OpenUI, map its theme values to t
 
 ```css
 :root {
-  --ss-page: #fafaf9;
+  --ss-field: #10261f;
+  --ss-field-ink: #eef3ef;
+  --ss-field-muted: #a9bab1;
+  --ss-page: #f3f2ee;
   --ss-surface: #ffffff;
   --ss-surface-sunken: #f5f5f4;
   --ss-hairline: #e7e5e4;

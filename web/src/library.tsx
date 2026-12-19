@@ -19,18 +19,24 @@ const FIT_WORD: Record<FitLevel, string> = {
   none: "No fit",
 };
 
+const FIT_LEVEL: Record<FitLevel, number> = { strong: 3, partial: 2, none: 1 };
+
 function FitBadge({ fit }: { fit?: FitLevel }) {
   if (!fit) return null;
   return (
-    <span className={`badge fit-${fit}`}>
-      <span className="dot" aria-hidden="true" />
+    <span className={`fit fit-${fit}`}>
+      <span className="fit-bars" aria-hidden="true">
+        {[1, 2, 3].map((n) => (
+          <span key={n} className={n <= FIT_LEVEL[fit] ? "on" : undefined} />
+        ))}
+      </span>
       {FIT_WORD[fit]}
     </span>
   );
 }
 
 function BestBadge() {
-  return <span className="badge best">Best match</span>;
+  return <span className="best-tag">Best match</span>;
 }
 
 function CopyBlock({ text, label }: { text?: string; label: string }) {
@@ -47,8 +53,9 @@ function CopyBlock({ text, label }: { text?: string; label: string }) {
   };
   return (
     <div className="code-block">
+      <span className="prompt" aria-hidden="true">$</span>
       <code>{text}</code>
-      <button type="button" className="btn-ghost" onClick={copy} aria-label={label}>
+      <button type="button" className="copy-btn" onClick={copy} aria-label={label}>
         {copied ? "Copied" : "Copy"}
       </button>
     </div>
@@ -100,42 +107,36 @@ const SkillCard = defineComponent({
     const href = safeUrl(props.url);
     return (
       <article className={`skill-card${props.best ? " top" : ""}`}>
-        <header className="card-head">
-          <div className="card-title">
-            {props.best && <BestBadge />}
-            <h3>{props.name}</h3>
-          </div>
-          <FitBadge fit={props.fit} />
-        </header>
-        {props.repo && <div className="repo">{props.repo}</div>}
-        {props.description && (
-          <p className={`desc${open ? " open" : ""}`}>{props.description}</p>
-        )}
-        {props.description && props.description.length > 180 && (
-          <button type="button" className="btn-ghost small" onClick={() => setOpen(!open)}>
-            {open ? "Show less" : "Show more"}
-          </button>
-        )}
-        {props.why && (
-          <p className="why">
-            <span className="label">Why</span> {props.why}
-          </p>
-        )}
-        <CopyBlock text={props.install} label={`Copy install command for ${props.name}`} />
-        <footer className="card-foot">
-          <div className="chips">
-            {(props.tags ?? []).slice(0, 3).map((t) => (
-              <span key={t} className="chip">
-                {t}
-              </span>
-            ))}
-          </div>
-          {href && (
-            <a className="btn-ghost" href={href} target="_blank" rel="noopener noreferrer">
-              Open SKILL.md
-            </a>
+        <div className="card-main">
+          {props.best && <BestBadge />}
+          <h3>{props.name}</h3>
+          {props.repo && <div className="repo">{props.repo}</div>}
+          {props.description && <p className={`desc${open ? " open" : ""}`}>{props.description}</p>}
+          {props.description && props.description.length > 180 && (
+            <button type="button" className="link-btn" onClick={() => setOpen(!open)}>
+              {open ? "Show less" : "Show more"}
+            </button>
           )}
-        </footer>
+        </div>
+        <div className="card-side">
+          <FitBadge fit={props.fit} />
+          {props.why && <p className="why">{props.why}</p>}
+          <CopyBlock text={props.install} label={`Copy install command for ${props.name}`} />
+          <div className="card-foot">
+            <div className="chips">
+              {(props.tags ?? []).slice(0, 3).map((t) => (
+                <span key={t} className="chip">
+                  {t}
+                </span>
+              ))}
+            </div>
+            {href && (
+              <a className="open-link" href={href} target="_blank" rel="noopener noreferrer">
+                Open SKILL.md
+              </a>
+            )}
+          </div>
+        </div>
       </article>
     );
   },
@@ -149,8 +150,11 @@ const Matches = defineComponent({
     cards: z.array(SkillCard.ref),
   }),
   component: ({ props, renderNode }) => (
-    <section className="section">
-      <h2>{props.title}</h2>
+    <section className="section matches">
+      <h2>
+        {props.title}
+        <span className="count">{(props.cards ?? []).length}</span>
+      </h2>
       <div className="card-grid">{renderNode(props.cards)}</div>
     </section>
   ),
@@ -240,7 +244,7 @@ const Compare = defineComponent({
                     {row.label}
                   </th>
                   {cols.map((c, i) => (
-                    <td key={i} className={row.mono ? "mono" : undefined}>
+                    <td key={i} className={[row.mono && "mono", c.best && "best-col"].filter(Boolean).join(" ") || undefined}>
                       {row.key === "fit" ? <FitBadge fit={c.fit} /> : String(c[row.key] ?? "")}
                     </td>
                   ))}
@@ -282,7 +286,7 @@ const Steps = defineComponent({
       (s) => colProps(s) as unknown as { title?: string; skill?: string; fit?: FitLevel; produces?: string; start?: boolean },
     );
     return (
-      <section className="section">
+      <section className="section steps-section">
         <h2>{props.title}</h2>
         <ol className="steps">
           {steps.map((s, i) => (
@@ -292,11 +296,9 @@ const Steps = defineComponent({
               </span>
               <div className="step-body">
                 <h3>{s.title}</h3>
-                <div className="step-skill">
-                  <code>{s.skill}</code>
-                  <FitBadge fit={s.fit} />
-                </div>
+                <code className="step-skill">{s.skill}</code>
                 <p>{s.produces}</p>
+                <FitBadge fit={s.fit} />
               </div>
             </li>
           ))}
@@ -322,7 +324,7 @@ const Ask = defineComponent({
     return (
       <button
         type="button"
-        className="btn-secondary"
+        className="ask-btn"
         disabled={streaming}
         onClick={() => trigger(props.label, undefined, props.action)}
       >
@@ -338,7 +340,12 @@ const FollowUps = defineComponent({
   props: z.object({
     asks: z.array(Ask.ref),
   }),
-  component: ({ props, renderNode }) => <div className="follow-ups">{renderNode(props.asks)}</div>,
+  component: ({ props, renderNode }) => (
+    <div className="follow-ups">
+      <span className="follow-label">Ask next</span>
+      {renderNode(props.asks)}
+    </div>
+  ),
 });
 
 const NoMatch = defineComponent({
@@ -371,7 +378,7 @@ const Scout = defineComponent({
   }),
   component: ({ props, renderNode }) => (
     <div className="scout">
-      {props.question && <h1 className="question">{props.question}</h1>}
+      {props.question && <h2 className="question">{props.question}</h2>}
       {renderNode(props.blocks)}
     </div>
   ),
