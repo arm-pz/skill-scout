@@ -1,0 +1,7 @@
+root = Scout("Compare consistent-code-review and address-findings", [answer, table, more])
+answer = Answer("They are two halves of one loop: consistent-code-review finds problems and address-findings fixes them. Use the review first.")
+table = Compare("Compare", [k1, k2])
+more = FollowUps([a1])
+k1 = CompareSkill("consistent-code-review", "arm-pz/consistent-code-review", "strong", "Reviews code and lists findings", "Stable reviews you can compare across runs", "A diff, PR or file", "A ranked findings report", "npx skills add arm-pz/consistent-code-review --skill consistent-code-review", true)
+k2 = CompareSkill("address-findings", "arm-pz/address-findings", "partial", "Fixes CRITICAL and HIGH findings", "Clearing blocking review comments", "A review-report.json for one PR", "Fix commits and a status per finding", "npx skills add arm-pz/address-findings")
+a1 = Ask("Show the workflow", @ToAssistant("Review my PR before merging, then fix what it finds"))
