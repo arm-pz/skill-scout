@@ -17,5 +17,22 @@ def resolve(m):
     return f"{max(px(lo), min(p, px(hi))):.1f}px"
 html = re.sub(r"clamp\(([^()]*)\)", resolve, html)
 html = html.replace("100vh", "2000px")
-# emulate media queries by width
+# WeasyPrint does not match max-width media queries to the snapshot width, so apply them
+# here: keep the body of each @media (max-width: N) block when width <= N, else drop it.
+def media(text):
+    out, i = [], 0
+    pat = re.compile(r"@media\s*\(max-width:\s*(\d+)px\)\s*\{")
+    while True:
+        m = pat.search(text, i)
+        if not m:
+            out.append(text[i:]); break
+        out.append(text[i:m.start()])
+        depth, j = 1, m.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(text[j], 0); j += 1
+        if width <= int(m.group(1)):
+            out.append(text[m.end():j - 1])
+        i = j
+    return "".join(out)
+html = media(html)
 HTML(string=html, base_url="/").write_pdf(out, stylesheets=[CSS(string=f"@page{{size:{width}px 3200px;margin:0}} html,body{{width:{width}px}} *{{animation:none!important}}")])

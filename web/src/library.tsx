@@ -36,7 +36,7 @@ function FitBadge({ fit }: { fit?: FitLevel }) {
 }
 
 function BestBadge() {
-  return <span className="best-tag">Best match</span>;
+  return <span className="best-tag">Best fit</span>;
 }
 
 function CopyBlock({ text, label }: { text?: string; label: string }) {
@@ -106,35 +106,44 @@ const SkillCard = defineComponent({
     const [open, setOpen] = useState(false);
     const href = safeUrl(props.url);
     return (
-      <article className={`skill-card${props.best ? " top" : ""}`}>
-        <div className="card-main">
-          {props.best && <BestBadge />}
-          <h3>{props.name}</h3>
-          {props.repo && <div className="repo">{props.repo}</div>}
-          {props.description && <p className={`desc${open ? " open" : ""}`}>{props.description}</p>}
-          {props.description && props.description.length > 180 && (
-            <button type="button" className="link-btn" onClick={() => setOpen(!open)}>
-              {open ? "Show less" : "Show more"}
-            </button>
-          )}
+      <article className={`skill-card${props.best ? " best" : ""}`}>
+        <div className="file-tab">
+          <span>SKILL.md</span>
+          {props.best && <span className="tab-note">Best fit for this task</span>}
         </div>
-        <div className="card-side">
-          <FitBadge fit={props.fit} />
-          {props.why && <p className="why">{props.why}</p>}
-          <CopyBlock text={props.install} label={`Copy install command for ${props.name}`} />
-          <div className="card-foot">
-            <div className="chips">
-              {(props.tags ?? []).slice(0, 3).map((t) => (
-                <span key={t} className="chip">
-                  {t}
-                </span>
-              ))}
+        <div className="card-body">
+          <div className="card-text">
+            <div className="card-head">
+              <div>
+                <h3>{props.name}</h3>
+                {props.repo && <div className="repo">{props.repo}</div>}
+              </div>
+              <FitBadge fit={props.fit} />
             </div>
-            {href && (
-              <a className="open-link" href={href} target="_blank" rel="noopener noreferrer">
-                Open SKILL.md
-              </a>
+            {props.why && <p className="why">{props.why}</p>}
+            {props.description && <p className={`desc${open ? " open" : ""}`}>{props.description}</p>}
+            {props.description && props.description.length > 180 && (
+              <button type="button" className="link-btn" onClick={() => setOpen(!open)}>
+                {open ? "Show less" : "Show more"}
+              </button>
             )}
+          </div>
+          <div className="card-use">
+            <CopyBlock text={props.install} label={`Copy install command for ${props.name}`} />
+            <div className="card-foot">
+              <div className="chips">
+                {(props.tags ?? []).slice(0, 3).map((t) => (
+                  <span key={t} className="chip">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {href && (
+                <a className="open-link" href={href} target="_blank" rel="noopener noreferrer">
+                  Read the SKILL.md
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </article>
@@ -339,7 +348,7 @@ const FollowUps = defineComponent({
   }),
   component: ({ props, renderNode }) => (
     <div className="follow-ups">
-      <span className="follow-label">Ask next</span>
+      <span className="follow-label">Ask next:</span>
       {renderNode(props.asks)}
     </div>
   ),

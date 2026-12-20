@@ -26,13 +26,17 @@ const fonts = resolve(here, "../node_modules/@fontsource");
 const face = (family: string, pkg: string, w: number) =>
   `@font-face{font-family:"${family}";font-weight:${w};src:url("file://${fonts}/${pkg}/files/${pkg}-latin-${w}-normal.woff") format("woff")}`;
 const css = [
-  face("Barlow", "barlow", 400),
-  face("Barlow", "barlow", 500),
-  face("Barlow", "barlow", 600),
-  face("Barlow Semi Condensed", "barlow-semi-condensed", 600),
+  face("Schibsted Grotesk", "schibsted-grotesk", 400),
+  face("Schibsted Grotesk", "schibsted-grotesk", 500),
+  face("Schibsted Grotesk", "schibsted-grotesk", 600),
+  face("Schibsted Grotesk", "schibsted-grotesk", 700),
   face("JetBrains Mono", "jetbrains-mono", 400),
   readFileSync(resolve(here, "../src/styles.css"), "utf8"),
+  "span[role=button]{display:inline-block;line-height:1.2}",
 ].join("\n");
 
-writeFileSync(out, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`);
+// WeasyPrint lays <button> out differently from browsers (text sits at the top), so the
+// snapshot swaps buttons for spans with the same classes (snapshot-buttons).
+const html = body.replace(/<button/g, '<span role="button"').replace(/<\/button>/g, "</span>");
+writeFileSync(out, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`);
 console.log(`wrote ${out}`);
