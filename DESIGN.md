@@ -32,7 +32,7 @@ typography:
   body:    { font: sans, size: 17px, weight: 400, line: 1.5 }
   lead:    { font: sans, size: 21px, weight: 400, line: 1.4 }
   head:    { font: display, size: 32px, weight: 600, line: 1.1, tracking: -0.01em }
-  display: { font: display, size: "48px to 88px", weight: 600, line: 0.96, tracking: -0.02em }
+  display: { font: display, size: "44px to 76px", weight: 600, line: 1.0, tracking: -0.015em }
 
 spacing:
   unit: 4px
@@ -98,12 +98,12 @@ Info notices use sunken with ink text. Links are ink and underlined. There is no
 - **Barlow** is a grotesk drawn from California highway signs: plain, sturdy lettering made to be read at a glance in the field, which is where a scout works. It sets everything a person reads, in 400, 500 and 600. Nothing heavier.
 - **Barlow Semi Condensed** 600 is the same family a step narrower, for the hero headline, the question, skill names and step numbers, so long names like `consistent-code-review` fit on one line at size.
 - **JetBrains Mono** 400 is only for what you copy: install commands, inline skill names in steps, and the OpenUI Lang panel. Repo paths and labels are not mono.
-- Five sizes, far apart, and nothing else: small 14, body 17, lead 21, head 32, display 48 to 88. On phones body, lead and head step down to 16, 19 and 28.
+- Five sizes, far apart, and nothing else: small 14, body 17, lead 21, head 32, display 44 to 76. On phones body, lead and head step down to 16, 19 and 28.
 - Headings are sentence case, no all-caps, no tracked labels, no eyebrows.
 
 | Token | Size | Font, weight | Use |
 |---|---|---|---|
-| display | 48 to 88px | display 600 | Hero headline only |
+| display | 44 to 76px | display 600 | Hero headline only |
 | head | 32px | display 600 | The question, the best match's name, step numbers, "No skill fits" |
 | lead | 21px | sans 400, or display 600 for names | Hero lead, the answer, section titles, card names, the best match's "why" |
 | body | 17px | sans 400 / 500 | Descriptions, table cells, follow-up buttons |
