@@ -1,37 +1,28 @@
-/* skill-scout UI. Tokens come from DESIGN.md (palette, fit colours, type, radii); the
-   deep "field" ground for the hero, the best match and the footer is added there too. */
+/* skill-scout UI. Every colour is a token from DESIGN.md. */
 :root {
-  --field: #10261f;
-  --field-2: #173229;
-  --field-ink: #eef3ef;
-  --field-muted: #a9bab1;
-  --field-line: #2a4a40;
-
-  --bg: #f3f2ee;
+  /* Graphite on survey paper, with one flag of blaze orange. See DESIGN.md, Colours. */
+  --paper: #ebedea;
   --surface: #ffffff;
-  --sunken: #e9e7e1;
-  --ink: #1c1917;
-  --body: #4f4a45;
-  --mute: #6f6863;
+  --sunken: #e5e8e5;
+  --ink: #1d2125;
+  --ink-2: #30363c;
+  --body: #464d53;
+  --mute: #5d646a;
 
-  --accent: #b45309;
-  --accent-hover: #9a4708;
-  --accent-soft: #fdf0dd;
-  --accent-hi: #f2a65e;
+  --flag: #ff6a2b;
+  --flag-deep: #c4480f;
+  --flag-soft: #ffe3d4;
+  --flag-tint: #fff4ee;
+  --flag-muted: #4a2712;
+  --flag-chip: #ff8a52;
 
-  --code: #1c1917;
-  --code-ink: #f2f1ee;
+  --code: #1d2125;
+  --code-2: #30363c;
+  --code-ink: #eef0f1;
+  --code-mute: #aab1b7;
 
-  --fit-strong: #166534;
-  --fit-partial: #a16207;
-  --fit-none: #b91c1c;
-  --fit-strong-hi: #7fd9a4;
-  --fit-partial-hi: #ecc764;
-  --fit-none-hi: #f39a9a;
-
-  --info: #1d4ed8;
-  --info-soft: #e8eefc;
-  --error-soft: #fdecec;
+  --error-soft: #ffe3d4;
+  --error-ink: #8a2c06;
 
   --sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -50,7 +41,7 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -80,7 +71,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--flag-deep);
   outline-offset: 2px;
 }
 
@@ -96,13 +87,9 @@ button {
 /* ---------- Hero field ---------- */
 
 .hero {
-  background: var(--field);
-  color: var(--field-ink);
+  background: var(--surface);
+  color: var(--ink);
   padding: 0 var(--gutter) 44px;
-}
-
-.hero :focus-visible {
-  outline-color: var(--accent-hi);
 }
 
 .topbar {
@@ -127,57 +114,134 @@ button {
 .brand-mark {
   width: 26px;
   height: 26px;
-  color: var(--field-ink);
+  color: var(--ink);
 }
 
 .brand-dot {
-  fill: var(--accent-hi);
+  fill: var(--flag);
 }
 
 .top-link {
-  color: var(--field-muted);
+  color: var(--mute);
   font-size: 14px;
   text-decoration: none;
 }
 
 .top-link:hover {
-  color: var(--field-ink);
+  color: var(--ink);
 }
 
 .hero-inner {
   max-width: var(--max);
   margin: 0 auto;
   padding-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 1040px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+
+/* The catalog as a field of names; the flag sits on the current best match. */
+.field-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  transition: background-color 240ms, color 240ms;
+}
+
+.tile.found {
+  background: var(--flag);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.flag {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 2px;
+  height: 22px;
+  background: var(--ink);
+  animation: plant 320ms ease-out both;
+}
+
+.flag::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  width: 14px;
+  height: 11px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+@keyframes plant {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1039px) {
+  .field-map {
+    display: none;
+  }
 }
 
 .hero h1 {
-  font-size: clamp(40px, 5vw, 66px);
+  font-size: clamp(40px, 5vw, 68px);
   line-height: 1;
   letter-spacing: -0.035em;
   font-weight: 600;
-  max-width: 20ch;
+  max-width: 12ch;
 }
 
 .lead {
   margin-top: 20px;
   font-size: clamp(17px, 1.6vw, 20px);
   line-height: 1.5;
-  color: var(--field-muted);
+  color: var(--body);
   max-width: 54ch;
 }
 
 .search {
-  margin-top: 36px;
-  max-width: 880px;
+  margin-top: 32px;
+  max-width: 720px;
   display: flex;
   gap: 8px;
   padding: 8px;
-  background: var(--surface);
+  background: var(--paper);
   border-radius: 12px;
 }
 
 .search:focus-within {
-  outline: 3px solid var(--accent-hi);
+  outline: 3px solid var(--flag);
   outline-offset: 2px;
 }
 
@@ -201,8 +265,8 @@ button {
   padding: 0 26px;
   border: 0;
   border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--ink);
+  color: var(--surface);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -210,7 +274,7 @@ button {
 }
 
 .btn-go:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--ink-2);
 }
 
 .btn-go:disabled {
@@ -228,7 +292,7 @@ button {
 
 .samples-label {
   font-size: 14px;
-  color: var(--field-muted);
+  color: var(--mute);
   margin-right: 4px;
 }
 
@@ -237,20 +301,20 @@ button {
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
-  background: var(--field-2);
-  color: var(--field-ink);
+  background: var(--paper);
+  color: var(--ink);
   font-size: 14px;
   cursor: pointer;
   transition: background-color 120ms, color 120ms;
 }
 
 .sample:hover:not(:disabled) {
-  background: #21423a;
+  background: var(--sunken);
 }
 
 .sample.active {
-  background: var(--field-ink);
-  color: var(--field);
+  background: var(--ink);
+  color: var(--surface);
   font-weight: 500;
 }
 
@@ -314,7 +378,7 @@ button {
 
 .seg.on {
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
 }
 
 .source-toggle {
@@ -330,7 +394,7 @@ button {
 }
 
 .source-toggle:hover {
-  background: #dfdcd5;
+  background: #d9ddd9;
 }
 
 .notice {
@@ -341,13 +405,13 @@ button {
 }
 
 .notice.info {
-  background: var(--info-soft);
-  color: var(--info);
+  background: var(--sunken);
+  color: var(--ink);
 }
 
 .notice.error {
   background: var(--error-soft);
-  color: var(--fit-none);
+  color: var(--error-ink);
 }
 
 .workspace {
@@ -529,10 +593,10 @@ button {
   text-underline-offset: 3px;
 }
 
-/* The best match: the one dark card on the page. */
+/* The best match: the one card flagged in blaze orange. */
 .skill-card.top {
-  background: var(--field);
-  color: var(--field-ink);
+  background: var(--flag);
+  color: var(--ink);
   padding: clamp(24px, 3vw, 36px);
   gap: 28px;
 }
@@ -552,7 +616,7 @@ button {
 
 .skill-card.top .repo,
 .skill-card.top .desc {
-  color: var(--field-muted);
+  color: var(--flag-muted);
 }
 
 .skill-card.top .desc {
@@ -561,30 +625,37 @@ button {
 }
 
 .skill-card.top .why {
-  color: var(--field-ink);
   font-size: 17px;
-}
-
-.skill-card.top .link-btn,
-.skill-card.top .open-link {
-  color: var(--field-ink);
+  font-weight: 500;
 }
 
 .skill-card.top .chip {
-  background: var(--field-2);
-  color: var(--field-ink);
+  background: var(--flag-chip);
+  color: var(--ink);
 }
 
 .skill-card.top :focus-visible {
-  outline-color: var(--accent-hi);
+  outline-color: var(--ink);
 }
 
 .best-tag {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent-hi);
+  color: var(--ink);
   margin-bottom: 2px;
+}
+
+.best-tag::before {
+  content: "";
+  width: 10px;
+  height: 14px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 25%, 0 50%);
+  box-shadow: none;
 }
 
 /* ---------- Fit meter ---------- */
@@ -624,39 +695,31 @@ button {
 }
 
 .fit-strong {
-  color: var(--fit-strong);
+  color: var(--ink);
 }
 
 .fit-partial {
-  color: var(--fit-partial);
+  color: var(--body);
 }
 
 .fit-none {
-  color: var(--fit-none);
+  color: var(--mute);
 }
 
 .fit-bars > span.on {
   background: currentColor;
 }
 
-.top .fit-strong {
-  color: var(--fit-strong-hi);
-}
-
-.top .fit-partial {
-  color: var(--fit-partial-hi);
-}
-
-.top .fit-none {
-  color: var(--fit-none-hi);
+.top .fit {
+  color: var(--ink);
 }
 
 .top .fit-bars > span {
-  background: var(--field-line);
+  background: var(--flag-chip);
 }
 
 .top .fit-bars > span.on {
-  background: currentColor;
+  background: var(--ink);
 }
 
 /* ---------- Install command ---------- */
@@ -673,7 +736,7 @@ button {
 
 .code-block .prompt {
   font-family: var(--mono);
-  color: var(--accent-hi);
+  color: var(--flag);
   flex: none;
 }
 
@@ -693,7 +756,7 @@ button {
   padding: 0 12px;
   border: 0;
   border-radius: 6px;
-  background: #34302c;
+  background: var(--code-2);
   color: var(--code-ink);
   font-size: 13px;
   font-weight: 500;
@@ -701,19 +764,7 @@ button {
 }
 
 .copy-btn:hover {
-  background: #45403b;
-}
-
-.top .code-block {
-  background: #08160f;
-}
-
-.top .copy-btn {
-  background: var(--field-2);
-}
-
-.top .copy-btn:hover {
-  background: #21423a;
+  background: #444b52;
 }
 
 /* ---------- Compare ---------- */
@@ -740,11 +791,11 @@ button {
 }
 
 .compare thead th.best {
-  background: var(--accent-soft);
+  background: var(--flag-soft);
 }
 
 .compare thead th.best .best-tag {
-  color: var(--accent);
+  color: var(--ink);
   display: block;
   margin-bottom: 6px;
 }
@@ -784,7 +835,7 @@ button {
 }
 
 .compare td.best-col {
-  background: #fffaf2;
+  background: var(--flag-tint);
 }
 
 .compare tbody tr + tr > * {
@@ -823,11 +874,11 @@ button {
   line-height: 1;
   font-weight: 600;
   letter-spacing: -0.04em;
-  color: #c9c4ba;
+  color: #bfc5c3;
 }
 
 .steps li.start .step-num {
-  color: var(--accent);
+  color: var(--flag-deep);
 }
 
 .step-body {
@@ -885,7 +936,7 @@ button {
 
 .ask-btn:hover:not(:disabled) {
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
 }
 
 .ask-btn:disabled {
@@ -944,12 +995,12 @@ button {
   padding: 14px 18px;
   font-size: 14px;
   font-weight: 600;
-  background: #27231f;
+  background: var(--code-2);
 }
 
 .source-count {
   font-weight: 400;
-  color: #a8a29e;
+  color: var(--code-mute);
 }
 
 .source pre {
@@ -960,23 +1011,25 @@ button {
   line-height: 1.65;
   white-space: pre-wrap;
   word-break: break-word;
-  color: #d6d3d1;
+  color: var(--code-mute);
 }
 
 .tok-comp {
-  color: var(--accent-hi);
+  color: var(--flag-chip);
 }
 
 .tok-str {
-  color: #b8dcc4;
+  color: var(--code-ink);
 }
 
 .tok-act {
-  color: #9ec5f5;
+  color: var(--flag-chip);
+  font-style: italic;
 }
 
 .tok-id {
-  color: #ffffff;
+  color: var(--code-ink);
+  font-weight: 500;
 }
 
 .caret {
@@ -985,7 +1038,7 @@ button {
   height: 14px;
   margin-left: 1px;
   vertical-align: text-bottom;
-  background: var(--accent-hi);
+  background: var(--flag);
   animation: blink 1s steps(2) infinite;
 }
 
@@ -1027,8 +1080,8 @@ button {
 
 .footer {
   margin-top: auto;
-  background: var(--field);
-  color: var(--field-muted);
+  background: var(--code);
+  color: var(--code-mute);
   padding: 28px var(--gutter);
   display: flex;
   justify-content: space-between;
@@ -1038,7 +1091,7 @@ button {
 }
 
 .footer a {
-  color: var(--field-ink);
+  color: var(--code-ink);
 }
 
 .page {

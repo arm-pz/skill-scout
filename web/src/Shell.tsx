@@ -4,6 +4,43 @@
 import type { ReactNode } from "react";
 import { SAMPLE_QUESTIONS } from "./sampleQuestions";
 
+// Skills in the skillsmith.tech catalog that skill-scout indexes (sources.yaml) and their
+// siblings. The hero draws them as a field and plants the flag on the current best match.
+const CATALOG = [
+  "spec-first",
+  "consistent-code-review",
+  "address-findings",
+  "harness-audit",
+  "recruiter-lens",
+  "applicant-kit",
+  "inbox-sweep",
+  "fable-conductor",
+  "portable-harness",
+  "mod-recipes",
+  "lean-thread",
+  "finishing-pass",
+];
+
+function bestOf(source?: string | null): string | null {
+  if (!source) return null;
+  const flagged = /SkillCard\("([^"]+)"[^\n]*,\s*true\)\s*$/m.exec(source);
+  return flagged?.[1] ?? /SkillCard\("([^"]+)"/.exec(source)?.[1] ?? null;
+}
+
+function CatalogField({ found }: { found: string | null }) {
+  const names = found && !CATALOG.includes(found) ? [found, ...CATALOG.slice(1)] : CATALOG;
+  return (
+    <div className="field-map" aria-label={found ? `Best match in the catalog: ${found}` : "The skill catalog"}>
+      {names.map((n) => (
+        <span key={n} className={`tile${n === found ? " found" : ""}`}>
+          {n === found && <span className="flag" aria-hidden="true" />}
+          {n}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export type ShellProps = {
   query: string;
   onQuery?: (q: string) => void;
@@ -75,6 +112,7 @@ export function Shell({
         </header>
 
         <div className="hero-inner">
+          <div className="hero-copy">
           <h1>Find the skill for the job.</h1>
           <p className="lead">
             Describe a task in plain words. skill-scout searches the skillsmith.tech catalog and answers with cards
@@ -117,6 +155,8 @@ export function Shell({
               </button>
             ))}
           </div>
+          </div>
+          <CatalogField found={bestOf(source)} />
         </div>
       </section>
 

@@ -1,35 +1,28 @@
 ---
 version: alpha
 name: skill-scout
-description: "The visual language for skill-scout, the search assistant for the skillsmith.tech skill catalog. A calm, light, ink-on-white system: hairline cards on a warm off-white page, one copper accent used only to mark the best match and focus, and a monospaced layer for anything technical (skill names, repo paths, install commands). Built so an agent can render matched skills as cards, side-by-side comparisons and step lists that all look like one product."
+description: "The visual language for skill-scout, the search assistant for the skillsmith.tech skill catalog. Graphite on survey paper with one flag of blaze orange: the scout marks the skill that fits. Hierarchy comes from scale and flat grounds, not lines or shadows; a monospaced layer carries anything you can copy. Built so an agent can render matched skills as cards, side-by-side comparisons and step lists that all look like one product."
 
 colors:
-  # Surfaces
-  field: "#10261f"           # deep spruce: hero, best match, footer
-  field-ink: "#eef3ef"
-  field-muted: "#a9bab1"
-  page: "#f3f2ee"            # stone page behind the results
-  surface: "#ffffff"         # cards, dialogs, the search box
-  surface-sunken: "#f5f5f4"  # code blocks, table header, hover fill, skeletons
-  hairline: "#e7e5e4"        # 1px borders and dividers
-  hairline-strong: "#d6d3d1" # input borders, stronger dividers
-  # Text
-  ink: "#1c1917"             # headings, body, primary buttons
-  body: "#57534e"            # secondary text, descriptions
-  mute: "#6f6863"            # captions, placeholders, metadata
-  on-ink: "#ffffff"          # text on ink fills
-  # Accent (one only)
-  copper: "#b45309"          # best-match marker, focus ring, active filter
-  copper-soft: "#fef3e2"     # best-match badge fill, selected row tint
-  # Fit levels (how well a skill matches the task)
-  fit-strong: "#166534"
-  fit-strong-soft: "#e8f5ec"
-  fit-partial: "#a16207"
-  fit-partial-soft: "#fdf6dd"
-  fit-none: "#b91c1c"
-  fit-none-soft: "#fdecec"
-  info: "#1d4ed8"
-  info-soft: "#e8eefc"
+  # The idea: a scout marks the find. Graphite pencil on survey paper, and one strip of
+  # blaze-orange flagging tape on the skill that fits.
+  paper: "#ebedea"           # page behind the results; the catalog field in the hero
+  surface: "#ffffff"         # hero ground, cards, table
+  sunken: "#e5e8e5"          # chips, table header, inline code, skeletons
+  ink: "#1d2125"             # graphite: headings, body, primary button, code panels, footer
+  ink-2: "#30363c"           # hover on ink fills, code panel header
+  body: "#464d53"            # descriptions, the answer text (7.7:1 on paper)
+  mute: "#5d646a"            # captions, metadata, placeholders (5.0:1 on paper)
+  # The one accent
+  flag: "#ff6a2b"            # blaze orange: the best-match card and its tile in the hero, nothing else large
+  flag-deep: "#c4480f"       # orange that passes as text: focus ring, the first step's number (4.9:1 on white)
+  flag-soft: "#ffe3d4"       # the recommended column's header in Compare, error notices
+  flag-tint: "#fff4ee"       # the recommended column's cells
+  flag-muted: "#4a2712"      # secondary text on flag (4.6:1)
+  flag-chip: "#ff8a52"       # chips and empty fit bars on flag; component names in the code panel
+  # Code
+  code-ink: "#eef0f1"        # text on ink
+  code-mute: "#aab1b7"       # secondary text on ink (7.5:1)
 
 typography:
   sans: "Inter, ui-sans-serif, system-ui, sans-serif"
@@ -56,15 +49,12 @@ spacing:
   3xl: 64px
 
 rounded:
-  sm: 6px      # buttons, inputs, code blocks, table
-  md: 10px     # cards, dialogs
-  pill: 9999px # badges and filter chips only
+  sm: 6px      # buttons, segmented controls
+  md: 8px      # inputs, code blocks, notices, primary button
+  lg: 14px     # cards, the table, panels
+  pill: 9999px # chips only
 
-shadow:
-  card: "0 0 0 1px #e7e5e4, 0 1px 2px rgba(28,25,23,0.04)"
-  card-hover: "0 0 0 1px #d6d3d1, 0 2px 4px rgba(28,25,23,0.05), 0 8px 16px -8px rgba(28,25,23,0.08)"
-  overlay: "0 0 0 1px #e7e5e4, 0 8px 16px -4px rgba(28,25,23,0.08), 0 24px 32px -8px rgba(28,25,23,0.10)"
-  focus: "0 0 0 2px #ffffff, 0 0 0 4px #b45309"
+shadow: none  # surfaces are told apart by tone
 
 layout:
   max-width: 960px          # results column
@@ -76,31 +66,34 @@ layout:
 
 ## Overview
 
-skill-scout answers one question: which skill should I use for this task? The screen exists to help a person compare a few skills quickly and copy the right one. So the design stays out of the way. It is a light, quiet system: a warm off-white page, white cards held by a 1px hairline and a very soft shadow, ink-black text, and a single copper accent.
+skill-scout answers one question: which skill should I use for this task? The screen exists to help a person compare a few skills quickly and copy the right one. So the design stays out of the way. Everything is graphite pencil on paper except the answer to "which one?", which is flagged in blaze orange the way a scout marks a find.
 
 Three rules carry the whole look:
 
-1. **Scale and ground do the structure.** Hierarchy comes from type size and from flat colour fields: a deep spruce field for the hero, the best match and the footer, a stone page, white cards. Not from borders or shadows.
-2. **Copper means "this one".** The accent marks the best match, the focused control and the active filter. Nothing else is copper.
+1. **Scale and ground do the structure.** Hierarchy comes from type size and flat grounds: a white hero, a paper page, white cards, graphite code and footer. Not from borders or shadows.
+2. **Orange means "found".** Blaze orange is the scout's flagging tape: it fills the best-match card and its tile in the hero, and darkens for focus and the first step. Nothing else is orange.
 3. **Mono means "you can copy this".** Skill names in technical contexts, repo paths, file names, install commands and token/cost readouts are set in the mono face. Prose never is.
 
-Light mode only for now. The deep field is a ground colour inside the light page, not a dark theme.
+Light mode only for now.
 
 ## Colours
 
-- **Field** `#10261f` (deep spruce) with **field ink** `#eef3ef` and **field muted** `#a9bab1` is the ground of the hero, the best-match card and the footer. On the field, copper lightens to `#f2a65e` and the fit colours to their light versions.
-- **Page** `#f3f2ee` (stone) is the background of the results. **Surface** `#ffffff` is for cards, dialogs and the search box, so they lift slightly off the page.
-- **Surface sunken** `#f5f5f4` is for code blocks, the table header row, hover fills and loading skeletons.
-- **Hairline** `#e7e5e4` is every 1px border and divider. **Hairline strong** `#d6d3d1` is for input borders and a card's hover border.
-- **Ink** `#1c1917` for headings, body text and the primary button. **Body** `#57534e` for descriptions and secondary text. **Mute** `#6f6863` for captions, metadata and placeholders.
-- **Copper** `#b45309` (5:1 on white) for the best-match marker, focus ring and active filter chip. **Copper soft** `#fef3e2` for the best-match badge fill and a selected row.
-- **Fit colours** show how well a skill matches the task. Always pair the colour with a word ("Strong fit", "Partial fit", "No fit"), never colour alone:
-  - Strong `#166534` on `#e8f5ec`
-  - Partial `#a16207` on `#fdf6dd`
-  - None `#b91c1c` on `#fdecec`
-- **Info** `#1d4ed8` on `#e8eefc` for neutral notices ("Index last built 2 days ago").
+One idea decides every colour: a scout working through a catalog marks the find with flagging tape. Everything that isn't the find is pencil on paper, so the find is the only colour on the screen.
 
-Links are ink and underlined, not blue. Do not add any other accent colour, gradient or tinted background.
+- **Paper** `#ebedea` is the page behind the results and the ground of the catalog field in the hero. It is a cool grey-green, the colour of survey and field-book paper, so it reads as working paper rather than a warm "premium" cream.
+- **Surface** `#ffffff` is the hero ground, cards and the comparison table. Cards are told apart from the page by tone alone.
+- **Sunken** `#e5e8e5` is chips, the table header, inline code and loading skeletons.
+- **Ink** `#1d2125` is graphite, a pencil grey with a little blue in it rather than pure black. It sets headings and body, fills the primary button, and is the ground of code blocks, the OpenUI Lang panel and the footer. **Ink 2** `#30363c` is its hover and the code panel header.
+- **Body** `#464d53` (7.7:1 on paper) for descriptions and the answer. **Mute** `#5d646a` (5.0:1 on paper) for captions and metadata.
+- **Flag** `#ff6a2b` is blaze orange, the colour of survey flagging tape, chosen because it is the colour people use to say "here" in a field. It fills the best-match card and the matching tile in the hero's catalog field, and nothing else large. Graphite text on it passes at 5.7:1; secondary text uses **flag muted** `#4a2712` (4.6:1).
+- **Flag deep** `#c4480f` is the same orange dark enough to be text (4.9:1 on white): the focus ring and the number of the step to start with.
+- **Flag soft** `#ffe3d4` and **flag tint** `#fff4ee` mark the recommended column in Compare. Flag soft is also the ground of error notices, with **error ink** `#8a2c06`.
+- **Flag chip** `#ff8a52` is chips and empty fit bars on the flag, and component names in the code panel.
+- **Code ink** `#eef0f1` and **code mute** `#aab1b7` are text on graphite.
+
+**Fit is not a traffic light.** "Strong fit", "Partial fit" and "No fit" are always written out, beside a three-bar meter in graphite: three bars filled for strong, two for partial, one for none. The text steps down from ink to body to mute. No green, amber or red.
+
+Info notices use sunken with ink text. Links are ink and underlined. There is no blue, no gradient, and no second accent.
 
 ## Typography
 
@@ -132,25 +125,24 @@ Links are ink and underlined, not blue. Do not add any other accent colour, grad
 
 ## Elevation and shape
 
-- Cards use `shadow.card`: a hairline ring plus a 1-2px soft shadow. On hover, `shadow.card-hover`. Never a single heavy drop shadow.
-- Dialogs, menus and toasts use `shadow.overlay`.
-- Radius: 6px for buttons, inputs, code blocks and tables; 10px for cards and dialogs; pill only for badges and filter chips. Do not use pill-shaped buttons.
-- Focus: `shadow.focus` (2px white gap, 2px copper ring) on every focusable element. Never remove the outline without this replacement.
+- Cards have no border and no shadow: white on paper is enough.
+- Radius: 6px for small buttons, 8px for inputs, code blocks and the primary button, 14px for cards, the table and panels; pill only for chips. Do not use pill-shaped buttons.
+- Focus: a 2px flag-deep outline, offset 2px, on every focusable element (graphite on the flag card).
 
 ## Components
 
 ### Search box (`search-input`)
-The first thing on the page. Surface fill, 1px hairline-strong border, radius 6px, height 48px, body-md text, a search icon at left in mute, and a primary button "Find skills" at right inside the same row. Placeholder in mute: "Describe the task, e.g. review a PR before merging". Focus shows the copper ring.
+The first thing a person uses. Paper fill on the white hero, radius 12px, 52px tall, 18px text, placeholder in mute: "e.g. review my PR before merging", and the primary button "Find skills" (ink fill) inside the same row. Focus shows a 3px flag outline.
 
 ### Primary and secondary buttons
 - `button-primary`: ink fill, on-ink text, label type, height 36px (40px in the search row), padding 0 16px, radius 6px. Hover: `#292524`.
-- `button-secondary`: surface fill, ink text, 1px hairline-strong border, same size. Hover: surface-sunken fill.
+- `button-secondary` (follow-up questions): surface fill on paper, ink text, no border, 42px. Hover: ink fill, white text.
 - `button-ghost`: no fill or border, body text; hover fill surface-sunken. Use for "Copy", "Open SKILL.md", "Show more".
 One primary button per view.
 
 ### Skill card (`skill-card`)
 The core unit. One skill per card.
-- Surface fill, `shadow.card`, radius 10px, padding 20px.
+- Surface fill on paper, radius 14px, padding 24px. No border or shadow.
 - Top row: skill name in title-sm (ink), and on the right a fit badge.
 - Second row: repo path in mono-sm, mute, e.g. `arm-pz/consistent-code-review`.
 - Description: body-sm, body colour, at most 3 lines, then "Show more".
@@ -160,25 +152,25 @@ The core unit. One skill per card.
 - The whole card is not a link. Only the buttons are clickable.
 
 ### Best match (`skill-card-top`)
-The first result only, and the one dominant thing on the screen. It spans the full row on the deep field, with the name at display size (28 to 40px), a "Best match" label in light copper above it, and two columns from 900px: what the skill is on the left, fit, why, install command and links on the right. No gradient, no glow.
+The first result only, and the one dominant thing on the screen. It spans the full row on a flag-orange ground with graphite text, the name at display size (28 to 40px), a small graphite flag and "Best match" above it, and the same skill flagged in the hero's catalog field, and two columns from 900px: what the skill is on the left, fit, why, install command and links on the right. No gradient, no glow.
 
 ### Badges and chips
-- `fit-badge`: pill, label type, 2px 10px padding, fit-soft fill with fit text colour and the fit word. A 6px dot in the fit colour before the word is allowed.
+- `fit-meter`: three graphite bars (6, 10, 14px tall) and the fit word in label type. Filled bars: 3 strong, 2 partial, 1 none. On the flag card the empty bars are flag chip.
 - `category-chip`: pill, caption type, surface-sunken fill, body text, 2px 10px padding. For tags like "code review", "job search", "email".
-- `filter-chip`: pill, label type, height 32px, surface fill with hairline border. Active: copper-soft fill, copper text, copper border. Used in a single wrapping row above the results.
+- `sample-chip`: pill, 36px, paper fill, ink text. Active: ink fill, white text.
 
 ### Comparison view (`compare-table`)
 For "compare these skills" answers.
 - Skills are columns (2 to 4), attributes are rows: What it does, Best for, Inputs, Output, Needs, Install.
-- Container: surface fill, `shadow.card`, radius 6px, overflow hidden, horizontal scroll under 720px with the first column sticky.
+- Container: surface fill, radius 14px, overflow hidden, horizontal scroll under 720px with the first column sticky.
 - Header row: surface-sunken fill, skill name in title-sm on the first line and repo path in mono-sm below.
-- Row labels: sans 14px, weight 500, mute, sentence case. Cells: body-sm, ink, 12px 16px padding, hairline row dividers, no vertical dividers.
-- The recommended column gets a copper-soft header and a "Best match" badge. Fit badges may appear in a "Fit" row.
+- Row labels: sans 14px, weight 500, mute, sentence case. Cells: 15px ink, 16px 20px padding, sunken row dividers, no vertical dividers.
+- The recommended column gets a flag-soft header with "Best match" and flag-tint cells. The Fit row uses the fit meter.
 - Keep each cell to one or two short lines. Long text belongs on the card, not in the table.
 
 ### Step list (`step-list`)
 For multi-skill workflows ("first plan, then build, then review").
-- A row of white step cards (one column on phones), each opening with its number at 44px: copper for the step to start with, a quiet stone tone for the rest.
+- A row of white step cards (one column on phones), each opening with its number at 44px: flag deep for the step to start with, a pale grey for the rest.
 - Step content: title-sm for the step name, then a compact skill reference (skill name in mono-md, ink, plus its fit badge), then one body-sm line on what this step produces.
 - Current or recommended starting step: circle filled ink with on-ink number.
 - Steps may hold a collapsed skill card that expands on click.
@@ -187,16 +179,16 @@ For multi-skill workflows ("first plan, then build, then review").
 The assistant's written reply above the cards. Body-md, ink, max 68 characters per line, no card chrome, just the page. Skill names inside the text are mono-md and link to their card on the same page. End with a cost footnote in mono-sm mute: `412 in / 96 out tokens · ~$0.0004`.
 
 ### Empty and error states
-- **Nothing fits** (`empty-no-match`): a card with dashed 1px hairline-strong border, no shadow, centred text. Title-sm "No skill fits this task yet", body-sm suggestion to rephrase, and up to three ghost-button rephrasing suggestions. Do not show weak matches as if they fit.
-- **Error** (`notice-error`): fit-none-soft fill, fit-none text, radius 6px, 12px 16px padding, one sentence plus a "Try again" secondary button.
-- **Info** (`notice-info`): info-soft fill, info text, same shape.
+- **Nothing fits** (`empty-no-match`): a white panel, title 24 to 32px "No skill fits this task yet", one sentence on how to rephrase, and up to three rephrasings as sunken buttons. Do not show weak matches as if they fit.
+- **Error** (`notice-error`): flag-soft fill, error-ink text, radius 8px, one sentence.
+- **Info** (`notice-info`): sunken fill, ink text, same shape.
 
 ### Loading
 Skeleton cards with surface-sunken blocks in the card layout, a slow 1.5s opacity pulse. No spinners in the results area. The search button shows "Finding..." while busy.
 
 ### Page frame
-- Top bar 56px, surface fill, bottom hairline. Left: "skill-scout" in title-sm plus "by skillsmith.tech" in caption mute. Right: a ghost link to the skill catalog.
-- Footer: caption mute, hairline top border, the index date and a link to the repo.
+- Top bar 72px on the white hero: the scout mark (a graphite lens with an orange centre) and "skill-scout" on the left, a link to the catalog in mute on the right.
+- Footer: a graphite band, code-mute text, code-ink links.
 
 ## Motion
 Short and functional: 120ms for hover and focus, 180ms ease-out for expand and collapse. Respect `prefers-reduced-motion` by turning all of it off.
@@ -211,13 +203,13 @@ Short and functional: 120ms for hover and focus, 180ms ease-out for expand and c
 ## Do and don't
 
 ### Do
-- Keep the page light and quiet; let the skill names and the copper best-match marker carry attention.
+- Keep everything but the find in graphite and paper, so the orange flag carries attention.
 - Put anything copyable in mono with a Copy button.
 - Use the same skill card everywhere a skill appears: results, comparison expansion and step lists.
 - Use the tokens in this file. If something is missing, add a token here first, then use it.
 
 ### Don't
-- Don't use dark backgrounds beyond the deep field, gradients, glow effects or glassmorphism.
+- Don't use orange for anything but the find, focus and the first step. Don't use gradients, glows, glass or coloured shadows.
 - Don't add a second accent colour or colour-code categories.
 - Don't use pill-shaped buttons, all-caps headings or weights above 600.
 - Don't set prose in mono or put long paragraphs in table cells.
@@ -229,46 +221,36 @@ For a plain CSS or Tailwind setup. When wiring OpenUI, map its theme values to t
 
 ```css
 :root {
-  --ss-field: #10261f;
-  --ss-field-ink: #eef3ef;
-  --ss-field-muted: #a9bab1;
-  --ss-page: #f3f2ee;
+  --ss-paper: #ebedea;
   --ss-surface: #ffffff;
-  --ss-surface-sunken: #f5f5f4;
-  --ss-hairline: #e7e5e4;
-  --ss-hairline-strong: #d6d3d1;
-  --ss-ink: #1c1917;
-  --ss-body: #57534e;
-  --ss-mute: #6f6863;
-  --ss-on-ink: #ffffff;
-  --ss-copper: #b45309;
-  --ss-copper-soft: #fef3e2;
-  --ss-fit-strong: #166534;
-  --ss-fit-strong-soft: #e8f5ec;
-  --ss-fit-partial: #a16207;
-  --ss-fit-partial-soft: #fdf6dd;
-  --ss-fit-none: #b91c1c;
-  --ss-fit-none-soft: #fdecec;
-  --ss-info: #1d4ed8;
-  --ss-info-soft: #e8eefc;
+  --ss-sunken: #e5e8e5;
+  --ss-ink: #1d2125;
+  --ss-ink-2: #30363c;
+  --ss-body: #464d53;
+  --ss-mute: #5d646a;
+  --ss-flag: #ff6a2b;
+  --ss-flag-deep: #c4480f;
+  --ss-flag-soft: #ffe3d4;
+  --ss-flag-tint: #fff4ee;
+  --ss-flag-muted: #4a2712;
+  --ss-flag-chip: #ff8a52;
+  --ss-code-ink: #eef0f1;
+  --ss-code-mute: #aab1b7;
+  --ss-error-ink: #8a2c06;
 
   --ss-font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --ss-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ss-radius-sm: 6px;
-  --ss-radius-md: 10px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 14px;
   --ss-radius-pill: 9999px;
-
-  --ss-shadow-card: 0 0 0 1px #e7e5e4, 0 1px 2px rgba(28, 25, 23, 0.04);
-  --ss-shadow-card-hover: 0 0 0 1px #d6d3d1, 0 2px 4px rgba(28, 25, 23, 0.05), 0 8px 16px -8px rgba(28, 25, 23, 0.08);
-  --ss-shadow-overlay: 0 0 0 1px #e7e5e4, 0 8px 16px -4px rgba(28, 25, 23, 0.08), 0 24px 32px -8px rgba(28, 25, 23, 0.10);
-  --ss-focus: 0 0 0 2px #ffffff, 0 0 0 4px #b45309;
 }
 ```
 
 ## Credits
 
-This file is adapted from the Vercel analysis (`design-md/vercel/DESIGN.md`) in [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). That analysis is a third-party reading of vercel.com's public CSS and is not affiliated with Vercel. From it, skill-scout keeps the structure: light canvas, ink-on-white hierarchy, hairline-plus-soft-shadow cards, a 4px spacing scale and a monospaced technical layer. It deliberately drops Vercel's identity: the multi-colour mesh gradient, the Geist typefaces, pill-shaped buttons, period-ended headlines and dark polarity bands. The palette, type pairing, radii, accent and every component above are skill-scout's own.
+This file is adapted from the Vercel analysis (`design-md/vercel/DESIGN.md`) in [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). That analysis is a third-party reading of vercel.com's public CSS and is not affiliated with Vercel. From it, skill-scout kept the starting structure: a light canvas, a 4px spacing scale and a monospaced technical layer. It deliberately drops Vercel's identity: the multi-colour mesh gradient, the Geist typefaces, pill-shaped buttons, period-ended headlines and dark polarity bands. The palette, type pairing, radii, accent and every component above are skill-scout's own.
 
 The source repository is released under the MIT License:
 
