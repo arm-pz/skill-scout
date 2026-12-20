@@ -26,9 +26,10 @@ const fonts = resolve(here, "../node_modules/@fontsource");
 const face = (family: string, pkg: string, w: number) =>
   `@font-face{font-family:"${family}";font-weight:${w};src:url("file://${fonts}/${pkg}/files/${pkg}-latin-${w}-normal.woff") format("woff")}`;
 const css = [
-  face("Inter", "inter", 400),
-  face("Inter", "inter", 500),
-  face("Inter", "inter", 600),
+  face("Barlow", "barlow", 400),
+  face("Barlow", "barlow", 500),
+  face("Barlow", "barlow", 600),
+  face("Barlow Semi Condensed", "barlow-semi-condensed", 600),
   face("JetBrains Mono", "jetbrains-mono", 400),
   readFileSync(resolve(here, "../src/styles.css"), "utf8"),
 ].join("\n");

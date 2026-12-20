@@ -151,10 +151,7 @@ const Matches = defineComponent({
   }),
   component: ({ props, renderNode }) => (
     <section className="section matches">
-      <h2>
-        {props.title}
-        <span className="count">{(props.cards ?? []).length}</span>
-      </h2>
+      <h2>{props.title}</h2>
       <div className="card-grid">{renderNode(props.cards)}</div>
     </section>
   ),

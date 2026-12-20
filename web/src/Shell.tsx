@@ -115,8 +115,8 @@ export function Shell({
           <div className="hero-copy">
           <h1>Find the skill for the job.</h1>
           <p className="lead">
-            Describe a task in plain words. skill-scout searches the skillsmith.tech catalog and answers with cards
-            you can compare and install, drawn live with OpenUI.
+            Describe a task in plain words. skill-scout searches the skillsmith.tech catalog, flags the skill that
+            fits, and draws the answer live with OpenUI.
           </p>
 
           <form
