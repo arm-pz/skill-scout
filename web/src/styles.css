@@ -1,0 +1,1134 @@
+/* skill-scout UI. Every colour and size is a token from DESIGN.md.
+   Idea: each matched skill is shown as its SKILL.md file, with a file tab on top and the
+   install command at its foot. Paper and stone for the page, ink for the model's source,
+   oxblood only for the action and the best fit. */
+:root {
+  /* colour roles */
+  --paper: #f5f5f2; /* hero ground */
+  --stone: #e9e9e4; /* answer field */
+  --surface: #ffffff; /* cards */
+  --sunken: #f1f1ed; /* code and quiet controls on a card */
+  --ink: #18191b;
+  --body: #3b3d41;
+  --muted: #5c5f64;
+  --edge: #d6d6d0; /* input and control outlines only */
+  --accent: #8e1c32; /* oxblood: primary action and best fit */
+  --accent-deep: #6f1526;
+  --accent-ink: #ffffff;
+  --code-bg: #18191b;
+  --code-ink: #e8e6e1;
+  --code-mute: #a4a7ac;
+  --code-comp: #ffffff;
+  --code-act: #f2a7b6;
+  --error-ink: #8e1c32;
+
+  /* type */
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --t-small: 14px;
+  --t-body: 16px;
+  --t-lead: 20px;
+  --t-head: 30px;
+  --t-display: clamp(46px, 6.4vw, 96px);
+
+  /* space and shape */
+  --gutter: clamp(20px, 4vw, 64px);
+  --r-card: 10px;
+  --r-tab: 8px;
+  --r-field: 14px;
+  --r-chip: 6px;
+  --pill: 999px;
+  --source-w: 470px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: var(--paper);
+  padding: 0 var(--gutter) 40px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+}
+
+.brand {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: var(--t-lead);
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+}
+
+.top-links {
+  display: flex;
+  gap: 28px;
+  font-size: var(--t-body);
+  font-weight: 500;
+}
+
+.top-links a {
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--body);
+}
+
+.top-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  padding: 72px 0 44px;
+}
+
+.hero h1 {
+  font-size: var(--t-display);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  color: var(--body);
+  max-width: 30em;
+  padding-bottom: 8px;
+}
+
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-field);
+  padding: 8px 8px 8px 24px;
+}
+
+.ask:focus-within {
+  border-color: var(--ink);
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  background: transparent;
+  font-size: var(--t-lead);
+  outline: none;
+}
+
+.ask input::placeholder {
+  color: var(--muted);
+}
+
+.btn-go {
+  flex: none;
+  line-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.btn-go:hover {
+  background: var(--accent-deep);
+}
+
+.btn-go:disabled {
+  background: var(--accent-deep);
+  opacity: 0.85;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 18px;
+}
+
+.samples-label {
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.sample {
+  border: 1px solid var(--edge);
+  background: transparent;
+  border-radius: var(--pill);
+  padding: 7px 14px;
+  font-size: var(--t-small);
+  color: var(--body);
+}
+
+.sample:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.sample.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.sample:disabled:not(.active) {
+  opacity: 0.6;
+}
+
+/* ---------- Workspace: answer field plus the model's source ---------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--stone);
+}
+
+.workspace.with-source {
+  grid-template-columns: minmax(0, 1fr) var(--source-w);
+}
+
+.answer-col {
+  padding: 28px var(--gutter) 72px;
+  min-width: 0;
+}
+
+.workspace.with-source .answer-col {
+  padding-right: 48px;
+}
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.mode-note {
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+.mode-note code {
+  color: var(--ink);
+}
+
+.engine {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+.engine span {
+  margin-right: 6px;
+}
+
+.seg {
+  border: 1px solid var(--edge);
+  background: transparent;
+  border-radius: var(--pill);
+  padding: 6px 12px;
+  font-size: var(--t-small);
+}
+
+.seg.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.source-toggle {
+  flex: none;
+  border: 1px solid var(--ink);
+  background: transparent;
+  border-radius: var(--pill);
+  padding: 7px 16px;
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.source-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.notice {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border-radius: var(--r-chip);
+  background: var(--surface);
+  font-size: var(--t-body);
+}
+
+.notice.error {
+  color: var(--error-ink);
+}
+
+/* ---------- The answer ---------- */
+
+.scout {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.question {
+  font-size: var(--t-head);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 24em;
+}
+
+.answer {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--body);
+  max-width: 38em;
+  margin-top: -32px;
+}
+
+.section h2 {
+  font-size: var(--t-lead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+/* ---------- Skill card: a SKILL.md file ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px 24px;
+  padding-top: 18px;
+}
+
+.skill-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.file-tab {
+  justify-self: start;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 16px 6px;
+  background: var(--surface);
+  border-radius: var(--r-tab) var(--r-tab) 0 0;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.skill-card.best .file-tab {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tab-note {
+  font-weight: 500;
+}
+
+.card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 26px 22px;
+  background: var(--surface);
+  border-radius: 0 var(--r-card) var(--r-card) var(--r-card);
+}
+
+.skill-card.best {
+  grid-column: span 2;
+}
+
+.skill-card.best .card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
+  padding: 30px 32px 28px;
+  border-top: 3px solid var(--accent);
+}
+
+/* With only one other match, it takes the full row too, in the same two-part layout. */
+.skill-card.best + .skill-card:last-child {
+  grid-column: span 2;
+}
+
+.skill-card.best + .skill-card:last-child .card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
+  padding: 26px 32px 24px;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.skill-card h3 {
+  font-size: var(--t-lead);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.skill-card.best h3 {
+  font-size: var(--t-head);
+  letter-spacing: -0.025em;
+}
+
+.repo {
+  font-size: var(--t-small);
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.why {
+  color: var(--ink);
+}
+
+.skill-card.best .why {
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.desc {
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.desc.open {
+  display: block;
+}
+
+.link-btn {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-use {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+  margin-top: auto;
+}
+
+.skill-card.best .card-use {
+  justify-content: flex-end;
+}
+
+.code-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 8px;
+  padding: 10px 10px 10px 16px;
+  min-width: 0;
+}
+
+.code-block code {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prompt {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--code-mute);
+}
+
+.copy-btn {
+  flex: none;
+  border: 0;
+  border-radius: 6px;
+  background: #2c2e32;
+  color: var(--code-ink);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.copy-btn:hover {
+  background: #3a3d42;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  background: var(--sunken);
+  border-radius: var(--r-chip);
+  padding: 3px 9px;
+  font-size: var(--t-small);
+  color: var(--body);
+}
+
+.open-link {
+  font-size: var(--t-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Fit meter: three bars, filled to the fit, with the word beside them. */
+
+.fit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.fit-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.fit-bars span {
+  width: 4px;
+  background: var(--edge);
+  border-radius: 1px;
+}
+
+.fit-bars span:nth-child(1) {
+  height: 6px;
+}
+
+.fit-bars span:nth-child(2) {
+  height: 10px;
+}
+
+.fit-bars span:nth-child(3) {
+  height: 14px;
+}
+
+.fit-bars span.on {
+  background: var(--ink);
+}
+
+.fit-none {
+  color: var(--muted);
+}
+
+.best-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: var(--t-small);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ---------- Compare ---------- */
+
+.compare-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: var(--r-card);
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-body);
+}
+
+.compare th,
+.compare td {
+  text-align: left;
+  vertical-align: top;
+  padding: 16px 20px;
+}
+
+.compare thead th {
+  padding-top: 22px;
+  padding-bottom: 18px;
+}
+
+.compare tbody tr:nth-child(odd) {
+  background: var(--sunken);
+}
+
+.compare .row-label {
+  width: 140px;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.col-name {
+  font-size: var(--t-lead);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.compare th.best {
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.compare td.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Steps: a sequence, so it is numbered ---------- */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  background: var(--surface);
+  border-radius: var(--r-card);
+}
+
+.steps li {
+  display: flex;
+  gap: 18px;
+  padding: 26px 28px;
+}
+
+.steps li + li {
+  box-shadow: inset 1px 0 0 var(--stone);
+}
+
+.step-num {
+  flex: none;
+  font-size: var(--t-head);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--muted);
+}
+
+.steps li.start .step-num {
+  color: var(--accent);
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.step-body h3 {
+  font-size: var(--t-lead);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.step-skill {
+  font-size: 13px;
+  background: var(--sunken);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.step-body p {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+/* ---------- Follow-ups and the empty state ---------- */
+
+.follow-ups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.follow-ups.center {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.follow-label {
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.ask-btn {
+  border: 1px solid var(--ink);
+  background: transparent;
+  border-radius: var(--pill);
+  padding: 9px 18px;
+  font-size: var(--t-body);
+  font-weight: 500;
+}
+
+.ask-btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ask-btn:disabled {
+  opacity: 0.5;
+}
+
+.no-match {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 36px 36px 32px;
+  max-width: 760px;
+}
+
+.no-match h3 {
+  font-size: var(--t-head);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+
+.no-match p {
+  font-size: var(--t-lead);
+  color: var(--body);
+}
+
+/* ---------- Source pane: the model's OpenUI Lang, on an ink field ---------- */
+
+.source {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 32px 32px 40px;
+  min-width: 0;
+}
+
+.source-head {
+  margin-bottom: 24px;
+}
+
+.source-head h2 {
+  font-size: var(--t-lead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.source-head p {
+  font-size: var(--t-small);
+  color: var(--code-mute);
+  max-width: 34em;
+}
+
+.source pre {
+  position: sticky;
+  top: 24px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--code-mute);
+}
+
+.tok-comp {
+  color: var(--code-comp);
+  font-weight: 400;
+}
+
+.tok-id {
+  color: var(--code-ink);
+}
+
+.tok-str {
+  color: var(--code-mute);
+}
+
+.tok-act {
+  color: var(--code-act);
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--code-act);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Loading ---------- */
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sk {
+  background: #dfdfd9;
+  border-radius: var(--r-chip);
+}
+
+.sk-q {
+  height: 34px;
+  width: 60%;
+}
+
+.sk-line {
+  height: 20px;
+  width: 80%;
+}
+
+.sk-best {
+  height: 180px;
+  margin-top: 30px;
+  border-radius: var(--r-card);
+}
+
+.sk-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.sk-card {
+  height: 220px;
+  border-radius: var(--r-card);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 28px var(--gutter) 36px;
+  background: var(--ink);
+  color: var(--code-mute);
+  font-size: var(--t-small);
+}
+
+.footer a {
+  color: var(--code-ink);
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 1100px) {
+  .workspace.with-source {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace.with-source .answer-col {
+    padding-right: var(--gutter);
+  }
+
+  .source {
+    padding: 28px var(--gutter) 36px;
+  }
+
+  .source pre {
+    position: static;
+  }
+
+  .hero-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 48px 0 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-bottom: 28px;
+  }
+
+  .topbar {
+    padding: 16px 0;
+  }
+
+  .top-links {
+    gap: 18px;
+    font-size: var(--t-small);
+  }
+
+  .hero-head {
+    padding: 36px 0 24px;
+  }
+
+  .lead {
+    font-size: var(--t-body);
+  }
+
+  .ask {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px;
+  }
+
+  .ask input {
+    height: 52px;
+    padding: 0 14px;
+    font-size: var(--t-body);
+  }
+
+  .btn-go {
+    line-height: 50px;
+  }
+
+  .samples {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .sample,
+  .samples-label {
+    flex: none;
+  }
+
+  .results-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .scout {
+    gap: 40px;
+  }
+
+  .question {
+    font-size: 26px;
+  }
+
+  .answer {
+    font-size: var(--t-body);
+    margin-top: -28px;
+  }
+
+  .card-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .skill-card {
+    display: block;
+  }
+
+  .file-tab {
+    display: inline-flex;
+  }
+
+  .skill-card.best,
+  .skill-card.best + .skill-card:last-child {
+    grid-column: auto;
+  }
+
+  .skill-card.best + .skill-card:last-child .card-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 20px 20px 18px;
+  }
+
+  .skill-card.best .card-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 20px 20px;
+  }
+
+  .skill-card.best h3 {
+    font-size: 26px;
+  }
+
+  .card-body {
+    padding: 20px 20px 18px;
+  }
+
+  .card-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps {
+    grid-auto-flow: row;
+  }
+
+  .steps li {
+    padding: 22px 20px;
+  }
+
+  .steps li + li {
+    box-shadow: inset 0 1px 0 var(--stone);
+  }
+
+  .compare th,
+  .compare td {
+    padding: 12px 14px;
+    min-width: 180px;
+  }
+
+  .sk-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

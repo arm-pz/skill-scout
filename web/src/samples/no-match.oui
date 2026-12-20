@@ -1,0 +1,5 @@
+root = Scout("Book me a flight to Dubai", [nomatch])
+nomatch = NoMatch("The catalog has no travel skills yet. Try describing a coding, email or job-search task instead.", [a1, a2, a3])
+a1 = Ask("Review a PR", @ToAssistant("Review my PR before merging, then fix what it finds"))
+a2 = Ask("Clear my inbox", @ToAssistant("My inbox has thousands of unread emails"))
+a3 = Ask("Fix my resume", @ToAssistant("Get my resume ready for a backend role"))

@@ -1,0 +1,6 @@
+root = Scout("My inbox has thousands of unread emails", [answer, matches, more])
+answer = Answer("Use inbox-sweep. It works in seven passes and hands you search strings, drafts and filters to run, so nothing is deleted or sent without you.")
+matches = Matches("Top matches", [c1])
+more = FollowUps([a1])
+c1 = SkillCard("inbox-sweep", "arm-pz/inbox-sweep", "strong", "It takes an overloaded Gmail or Outlook inbox to zero and adds filters so it stays there.", "Takes an overloaded Gmail or Outlook inbox down to zero in seven passes: triage rules, bulk purge searches, a reply shortlist with drafts, filters, thread summaries and a weekly reset.", "npx skills add arm-pz/inbox-sweep", "https://github.com/arm-pz/inbox-sweep/blob/main/SKILL.md", ["email", "productivity"], true)
+a1 = Ask("Find a job-search skill", @ToAssistant("Get my resume ready for a backend role"))
